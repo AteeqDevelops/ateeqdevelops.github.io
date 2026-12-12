@@ -1,0 +1,15 @@
+
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ateeqdevelops.peerdrop",
+      "sha256_cert_fingerprints": [
+        "2D:88:80:C5:F7:89:82:5E:41:33:AA:CB:22:45:61:AC:BA:09:29:4D:9A:7C:D7:3A:1B:4D:98:88:50:60:DE:8F"
+      ]
+    }
+  }
+]
