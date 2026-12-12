@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connect with PeerDrop</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #3b82f6;
+      --border: #2a2f3a;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #4b5563;
+        --primary: #2563eb;
+        --border: #e5e7eb;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-sizing: border-box;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    p { margin: 0 0 14px; color: var(--muted); line-height: 1.5; font-size: 0.95rem; }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .note {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Connect with PeerDrop</h1>
+    <p id="device-info">
+      PeerDrop transfers files directly between your phone and computer over your local Wi-Fi network — no cloud upload or account required.
+    </p>
+    <a id="open-app-btn" class="btn btn-primary" href="#">Open PeerDrop App</a>
+    <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.ateeqdevelops.peerdrop">
+      Get PeerDrop on Google Play
+    </a>
+    <div class="note">
+      <strong>Note:</strong> Both devices must be on the same Wi-Fi network. If you just installed PeerDrop from Google Play, open it and scan the QR code again to connect.
+    </div>
+  </main>
+  <script>
+    (function () {
+      var qs = window.location.search || "";
+      var params = new URLSearchParams(qs);
+      var deviceName = params.get("deviceName");
+      var host = params.get("host");
+      var port = params.get("port");
+      if (deviceName && host && port) {
+        document.getElementById("device-info").textContent =
+          "Ready to pair with " + deviceName + " (" + host + ":" + port + ") on your local Wi-Fi network.";
+      }
+      var intentUrl =
+        "intent://connect" +
+        qs +
+        "#Intent;scheme=peerdrop;package=com.ateeqdevelops.peerdrop;S.browser_fallback_url=" +
+        encodeURIComponent("https://play.google.com/store/apps/details?id=com.ateeqdevelops.peerdrop") +
+        ";end";
+      document.getElementById("open-app-btn").setAttribute("href", intentUrl);
+    })();
+  </script>
+</body>
+</html>
